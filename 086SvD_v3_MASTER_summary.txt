@@ -1,0 +1,286 @@
+======================================================================================================================
+STUDY 086SvD (v2.0-Enter-AgeingClocks-BrainAge) — VERY DETAILED 12-SECTION MASTER SUMMARY
+Epigenetic Ageing Clocks (GrimAge, PhenoAge, Hannum, IEAA), Telomere Length, Healthspan & Brain-AGE Triangulation
+Epistemic Lock: BAR_INCREMENT=0 | bot_MISS != 0.0 | Strict Pos-Split-A Cone Quarantine | 51D CAT(0) Retired
+======================================================================================================================
+
+[SECTION 0] RUN METADATA, ENGINE VERSIONS & UPSTREAM 086S v3.0 INVENTORY
+----------------------------------------------------------------------------------------------------------------------
+Timestamp UTC     : 2026-12-12 06:56:01 UTC
+Elapsed Seconds   : 47.85s
+cgr_enter Engine  : installed:cgr_enter(5.1.0)
+enter_twas Engine : installed:enter_twas(1.4.0)
+086S v3.0 Source  : /content/drive/MyDrive/Dr Uccello/00_Studies/086_PsyDx_Rerun/086S_EnterTWAS_v3_results/tables/S1_enrichment_51pathways_all.csv
+Trait Tiers Found : {"Tier1_CorePsy": 12, "Tier2_Benchmark": 5, "Tier3_DuplicateAudit": 1, "Tier3_Subtype": 14}
+Geometry Summary  : shared_pathways=51 | LiJi_Meff_pathways=27.0 | triangulation_pairs=130
+
+[SECTION 1] AGEING BIOMARKER CONE REGISTRY & EXTERNAL DATA AUDIT (POS-SPLIT-A QUARANTINED)
+----------------------------------------------------------------------------------------------------------------------
+      Biomarker            Polarity                                                                 Cone_Key                                   Public_Source                                          Status
+  GRIMAGE_ACCEL ageing-acceleration UBERON:0000178|epigenetic-clock|late-life|ageing-acceleration|CL:0000000 McCartney 2021 (Edinburgh DataShare 10283/3645)                                PENDING_EXTERNAL
+ PHENOAGE_ACCEL ageing-acceleration UBERON:0000178|epigenetic-clock|late-life|ageing-acceleration|CL:0000000 McCartney 2021 (Edinburgh DataShare 10283/3645)                                PENDING_EXTERNAL
+   HANNUM_ACCEL ageing-acceleration UBERON:0000178|epigenetic-clock|late-life|ageing-acceleration|CL:0000000 McCartney 2021 (Edinburgh DataShare 10283/3645)                                PENDING_EXTERNAL
+   HORVATH_IEAA ageing-acceleration UBERON:0000178|epigenetic-clock|late-life|ageing-acceleration|CL:0000000 McCartney 2021 (Edinburgh DataShare 10283/3645)                                PENDING_EXTERNAL
+TELOMERE_LENGTH           longevity                   UBERON:0000178|telomere|late-life|longevity|CL:0000000       Codd 2021 (EBI GWAS Catalog GCST90018974)                                PENDING_EXTERNAL
+     HEALTHSPAN           longevity                 UBERON:0000468|healthspan|late-life|longevity|CL:0000000                     Zenin 2019 (Zenodo 1302861) PENDING_EXTERNAL(Zenodo_1302861_ONLINE:1_files)
+  BRAIN_AGE_GAP ageing-acceleration        UBERON:0000956|brain-mri|late-life|ageing-acceleration|CL:0000000             Kaufmann / Smith Brain-AGE MRI GWAS                                PENDING_EXTERNAL
+
+[SECTION 2] MODULE 1 — PSYCHIATRIC vs. AGEING BIOMARKER TRIANGULATION (CONTINUOUS LOG-BM, BALLISTIC & DEATTENUATED R)
+----------------------------------------------------------------------------------------------------------------------
+  Psych_Trait Ageing_Biomarker Biomarker_Polarity Expected_Sign  n_pathways  Pearson_r  Pearson_p  Spearman_rho  Spearman_p  r_deattenuated deatt_status  reliability_psy  reliability_bio  signed_log_bm_overlap  ballistic_alignment   cosine  sign_cancellation_ratio  high_sign_cancellation           Polarity_Verdict  cone_quarantined  bar_increment  Pearson_FDR
+      BIP_EUR              LBD   ageing-benchmark             +          51     0.4262   0.001820        0.3895    0.004729          0.4618           OK           0.9503           0.8963                0.38414              0.65385  0.41432                   0.4187                   False CONCORDANT_WITH_HYPOTHESIS              True              0     0.137930
+  SCZ2026_EAS              LBD   ageing-benchmark             +          51     0.4205   0.002122        0.3945    0.004180          0.4550           OK           0.9530           0.8963                0.40363              0.73077  0.39393                   0.3431                   False CONCORDANT_WITH_HYPOTHESIS              True              0     0.137930
+     HOARDING         LIFESPAN          longevity             -          51     0.3989   0.003735        0.4350    0.001423          0.4407           OK           0.8744           0.9372                0.44082              0.76923  0.35126                   0.4178                   False       INVERTED_POS_SPLIT_A              True              0     0.161850
+  SCZ2026_EUR              LBD   ageing-benchmark             +          51     0.3766   0.006450        0.3611    0.009222          0.4101           OK           0.9410           0.8963                0.33287              0.65385  0.33729                   0.4496                   False CONCORDANT_WITH_HYPOTHESIS              True              0     0.205816
+          OCD         LIFESPAN          longevity             -          51    -0.3678   0.007916       -0.4120    0.002664         -0.3978           OK           0.9124           0.9372               -0.41044              0.34615 -0.38567                   0.3722                   False CONCORDANT_WITH_HYPOTHESIS              True              0     0.205816
+      SCZ_TRS              LBD   ageing-benchmark             +          51     0.3130   0.025310        0.3292    0.018330          0.3384           OK           0.9547           0.8963                0.39586              0.73077  0.29513                   0.5230                    True CONCORDANT_WITH_HYPOTHESIS              True              0     0.490843
+     SCZ_CLOZ              LBD   ageing-benchmark             +          51     0.3108   0.026430        0.3195    0.022280          0.3360           OK           0.9546           0.8963                0.39424              0.73077  0.29329                   0.5251                    True CONCORDANT_WITH_HYPOTHESIS              True              0     0.490843
+  SCZ2026_EAS         LIFESPAN          longevity             -          51    -0.2998   0.032590       -0.4012    0.003522         -0.3172           OK           0.9530           0.9372               -0.32358              0.42308 -0.31445                   0.4145                   False CONCORDANT_WITH_HYPOTHESIS              True              0     0.515089
+        AN_BP              LBD   ageing-benchmark             +          51    -0.2949   0.035660       -0.2654    0.059800         -0.3344           OK           0.8677           0.8963               -0.20826              0.38462 -0.26099                   0.6022                    True       INVERTED_POS_SPLIT_A              True              0     0.515089
+          OCD              ALZ  neurodegeneration             +          51     0.2790   0.047430        0.3145    0.024580          0.3007           OK           0.9124           0.9434                0.27755              0.65385  0.25679                   0.5645                    True CONCORDANT_WITH_HYPOTHESIS              True              0     0.569400
+       MDD_EO              LBD   ageing-benchmark             +          51    -0.2715   0.053910       -0.2863    0.041670         -0.2988           OK           0.9218           0.8963               -0.28237              0.34615 -0.28789                   0.5934                    True          NULL_OR_CANCELLED              True              0     0.569400
+      BIP_EAS         VASC_NCD   ageing-benchmark             +          49     0.2731   0.057650        0.3168    0.026570          0.3021           OK           0.9296           0.8786                0.36476              0.72000  0.29399                   0.5996                    True          NULL_OR_CANCELLED              True              0     0.569400
+   MDD_FEMALE         LIFESPAN          longevity             -          51    -0.2670   0.058200       -0.1878    0.186900         -0.2892           OK           0.9096           0.9372               -0.16604              0.38462 -0.28222                   0.5717                    True          NULL_OR_CANCELLED              True              0     0.569400
+ BPD_NOBIPSCZ              ALS  neurodegeneration             +          48     0.2640   0.069780        0.2184    0.135900          0.2992           OK           0.8714           0.8939                0.09455              0.54167  0.15917                   0.7675                    True          NULL_OR_CANCELLED              True              0     0.569400
+      BIP_EAS              ALS  neurodegeneration             +          48     0.2609   0.073280        0.1616    0.272500          0.2861           OK           0.9303           0.8939                0.20531              0.66667  0.19803                   0.6544                    True          NULL_OR_CANCELLED              True              0     0.569400
+AN_BROAD_2026              ALS  neurodegeneration             +          48     0.2540   0.081450        0.2357    0.106700          0.2812           OK           0.9132           0.8939                0.19405              0.66667  0.24874                   0.6290                    True          NULL_OR_CANCELLED              True              0     0.569400
+          MDD              LBD   ageing-benchmark             +          51     0.2460   0.081840        0.2360    0.095490          0.2669           OK           0.9480           0.8963                0.17286              0.65385  0.20381                   0.6673                    True          NULL_OR_CANCELLED              True              0     0.569400
+      SCZ_TRS         LIFESPAN          longevity             -          51    -0.2371   0.093880       -0.2857    0.042150         -0.2507           OK           0.9547           0.9372               -0.23326              0.42308 -0.24926                   0.5395                    True          NULL_OR_CANCELLED              True              0     0.569400
+     SCZ_CLOZ         LIFESPAN          longevity             -          51    -0.2364   0.094840       -0.2793    0.047130         -0.2500           OK           0.9546           0.9372               -0.23164              0.42308 -0.24836                   0.5409                    True          NULL_OR_CANCELLED              True              0     0.569400
+  SCZ2026_EUR         LIFESPAN          longevity             -          51    -0.2325   0.100600       -0.3049    0.029560         -0.2476           OK           0.9410           0.9372               -0.25957              0.34615 -0.25446                   0.5001                    True          NULL_OR_CANCELLED              True              0     0.569400
+AN_RESTRICTED         VASC_NCD   ageing-benchmark             +          51    -0.2308   0.103200       -0.2401    0.089620         -0.2637           OK           0.8739           0.8765               -0.17048              0.34615 -0.25596                   0.6245                    True          NULL_OR_CANCELLED              True              0     0.569400
+AN_BROAD_2026              LBD   ageing-benchmark             +          51    -0.2304   0.103900       -0.2367    0.094450         -0.2545           OK           0.9143           0.8963               -0.25988              0.26923 -0.22256                   0.6539                    True          NULL_OR_CANCELLED              True              0     0.569400
+          OCD              LBD   ageing-benchmark             +          51     0.2290   0.106000        0.2701    0.055250          0.2532           OK           0.9124           0.8963                0.30760              0.69231  0.18972                   0.7041                    True          NULL_OR_CANCELLED              True              0     0.569400
+       MDD_EO         LIFESPAN          longevity             -          51     0.2270   0.109200        0.2817    0.045230          0.2442           OK           0.9218           0.9372                0.29976              0.73077  0.18892                   0.6897                    True          NULL_OR_CANCELLED              True              0     0.569400
+AN_RESTRICTED              ALZ  neurodegeneration             +          51    -0.2268   0.109500       -0.1865    0.190100         -0.2498           OK           0.8739           0.9434               -0.20275              0.34615 -0.21909                   0.6554                    True          NULL_OR_CANCELLED              True              0     0.569400
+     BPD_2025         LIFESPAN          longevity             -          51    -0.2186   0.123300       -0.2072    0.144600         -0.2392           OK           0.8914           0.9372               -0.27137              0.38462 -0.24058                   0.5922                    True          NULL_OR_CANCELLED              True              0     0.616500
+          MDD              ALZ  neurodegeneration             +          51     0.2153   0.129200        0.1334    0.350900          0.2277           OK           0.9480           0.9434                0.11073              0.53846  0.19426                   0.6907                    True          NULL_OR_CANCELLED              True              0     0.621679
+     BPD_2025              ALS  neurodegeneration             +          48     0.2195   0.133900        0.1046    0.479200          0.2472           OK           0.8823           0.8939                0.04001              0.45833  0.10626                   0.8558                    True          NULL_OR_CANCELLED              True              0     0.621679
+ BPD_NOBIPSCZ         LIFESPAN          longevity             -          51    -0.2047   0.149600       -0.1672    0.240900         -0.2252           OK           0.8819           0.9372               -0.15250              0.38462 -0.22453                   0.6744                    True          NULL_OR_CANCELLED              True              0     0.633061
+       MDD_EO              ALZ  neurodegeneration             +          51    -0.2046   0.149900       -0.1987    0.162200         -0.2194           OK           0.9218           0.9434               -0.17008              0.42308 -0.20865                   0.7033                    True          NULL_OR_CANCELLED              True              0     0.633061
+   MDD_FEMALE              LBD   ageing-benchmark             +          51     0.2026   0.153900        0.2158    0.128300          0.2244           OK           0.9096           0.8963                0.19622              0.65385  0.18072                   0.7176                    True          NULL_OR_CANCELLED              True              0     0.633061
+     SCZ_CLOZ              ALS  neurodegeneration             +          48    -0.2077   0.156700       -0.1895    0.197100         -0.2251           OK           0.9520           0.8939               -0.20416              0.37500 -0.22323                   0.6649                    True          NULL_OR_CANCELLED              True              0     0.633061
+      BIP_EUR         LIFESPAN          longevity             -          51    -0.1994   0.160700       -0.1973    0.165100         -0.2113           OK           0.9503           0.9372               -0.16699              0.42308 -0.20677                   0.6535                    True          NULL_OR_CANCELLED              True              0     0.633061
+      SCZ_TRS              ALS  neurodegeneration             +          48    -0.2027   0.167100       -0.1872    0.202600         -0.2197           OK           0.9523           0.8939               -0.20116              0.37500 -0.21945                   0.6715                    True          NULL_OR_CANCELLED              True              0     0.638912
+       MDD_LO         LIFESPAN          longevity             -          51    -0.1916   0.178000       -0.1533    0.282900         -0.2100           OK           0.8883           0.9372               -0.10591              0.42308 -0.15460                   0.7646                    True          NULL_OR_CANCELLED              True              0     0.656000
+  SCZ2026_EUR              ALS  neurodegeneration             +          48    -0.1927   0.189500       -0.1450    0.325500         -0.2105           OK           0.9375           0.8939               -0.19737              0.41667 -0.25568                   0.6025                    True          NULL_OR_CANCELLED              True              0     0.656000
+        AN_BP              ALS  neurodegeneration             +          48    -0.1900   0.195900       -0.2108    0.150400         -0.2162           OK           0.8635           0.8939               -0.24444              0.36000 -0.09949                   0.8466                    True          NULL_OR_CANCELLED              True              0     0.656000
+     SCZ_CLOZ              ALZ  neurodegeneration             +          51     0.1841   0.195900        0.1691    0.235500          0.1940           OK           0.9546           0.9434                0.12593              0.57692  0.17733                   0.7349                    True          NULL_OR_CANCELLED              True              0     0.656000
+      SCZ_TRS              ALZ  neurodegeneration             +          51     0.1837   0.196800        0.1703    0.232200          0.1936           OK           0.9547           0.9434                0.12555              0.57692  0.17681                   0.7356                    True          NULL_OR_CANCELLED              True              0     0.656000
+      BIP_EUR         VASC_NCD   ageing-benchmark             +          51     0.1781   0.211100        0.1802    0.205700          0.1952           OK           0.9503           0.8765                0.16450              0.65385  0.19139                   0.7461                    True          NULL_OR_CANCELLED              True              0     0.686075
+
+[SECTION 3] MODULE 1B — SIGNIFICANT & HIGH-CANCELLATION PAIRS AUDIT (BH-FDR <= 0.10 OR CANCELLATION >= 0.50)
+----------------------------------------------------------------------------------------------------------------------
+  Pairs with Pearson p <= 0.05 or FDR <= 0.10: 10/130
+Psych_Trait Ageing_Biomarker Biomarker_Polarity  Pearson_r  Pearson_p  Pearson_FDR  r_deattenuated deatt_status  signed_log_bm_overlap  ballistic_alignment           Polarity_Verdict
+    BIP_EUR              LBD   ageing-benchmark     0.4262   0.001820     0.137930          0.4618           OK                0.38414              0.65385 CONCORDANT_WITH_HYPOTHESIS
+SCZ2026_EAS              LBD   ageing-benchmark     0.4205   0.002122     0.137930          0.4550           OK                0.40363              0.73077 CONCORDANT_WITH_HYPOTHESIS
+   HOARDING         LIFESPAN          longevity     0.3989   0.003735     0.161850          0.4407           OK                0.44082              0.76923       INVERTED_POS_SPLIT_A
+SCZ2026_EUR              LBD   ageing-benchmark     0.3766   0.006450     0.205816          0.4101           OK                0.33287              0.65385 CONCORDANT_WITH_HYPOTHESIS
+        OCD         LIFESPAN          longevity    -0.3678   0.007916     0.205816         -0.3978           OK               -0.41044              0.34615 CONCORDANT_WITH_HYPOTHESIS
+    SCZ_TRS              LBD   ageing-benchmark     0.3130   0.025310     0.490843          0.3384           OK                0.39586              0.73077 CONCORDANT_WITH_HYPOTHESIS
+   SCZ_CLOZ              LBD   ageing-benchmark     0.3108   0.026430     0.490843          0.3360           OK                0.39424              0.73077 CONCORDANT_WITH_HYPOTHESIS
+SCZ2026_EAS         LIFESPAN          longevity    -0.2998   0.032590     0.515089         -0.3172           OK               -0.32358              0.42308 CONCORDANT_WITH_HYPOTHESIS
+      AN_BP              LBD   ageing-benchmark    -0.2949   0.035660     0.515089         -0.3344           OK               -0.20826              0.38462       INVERTED_POS_SPLIT_A
+        OCD              ALZ  neurodegeneration     0.2790   0.047430     0.569400          0.3007           OK                0.27755              0.65385 CONCORDANT_WITH_HYPOTHESIS
+
+  Pairs flagged for High Relative Sign Cancellation (>= 0.50): 124/130 (confirms global r masks opposing ageing sub-axes).
+
+[SECTION 4] MODULE 2 — RANK-1 LATENT AGEING AXIS FACTORIZATION TEST (`cgr_enter.rank1_effect_factorization_test`)
+----------------------------------------------------------------------------------------------------------------------
+  Core Psychiatric Traits Only (51-Pathway Matrix):
+{
+  "rank1_variance_frac": 0.3142,
+  "rank1_residual_ratio": 0.8282,
+  "p_excess_rank": 0.00332,
+  "regime": "EXCESS_RANK_DETECTED",
+  "n_traits": 26,
+  "n_pathways": 49
+}
+
+  Combined Psychiatric + Ageing Biomarkers (51-Pathway Matrix):
+{
+  "rank1_variance_frac": 0.269,
+  "rank1_residual_ratio": 0.855,
+  "p_excess_rank": 0.00332,
+  "regime": "EXCESS_RANK_DETECTED",
+  "n_traits": 31,
+  "n_pathways": 48
+}
+
+[SECTION 5] MODULE 3 — CGR v2 (`cgr-v2.grok.me`) 6-SUB-AXIS MECHANISTIC DECOMPOSITION & DISORDER MATRIX
+----------------------------------------------------------------------------------------------------------------------
+5A. Mean Core Psychiatric vs. Ageing Benchmark Sub-Axis Split:
+                       CGR_v2_SubAxis Ageing_Biomarker Biomarker_Polarity  n_pathways  Psy_Mean_Z  Biomarker_Mean_Z  Delta_Z_Psy_minus_Bio  SubAxis_Sign_Concordance  SubAxis_Pearson_r  bar_increment
+                   CGR_MITO_REDOX_NAD              ALS  neurodegeneration           9      0.2159           -0.8285                 1.0443                    0.3333            -0.2930              0
+           CGR_SYNAPTIC_LTP_GLUTAMATE              ALS  neurodegeneration           6      0.4411           -0.3667                 0.8078                    0.6667            -0.4638              0
+CGR_EPIGENETIC_CHROMATIN_PROTEOSTASIS              ALS  neurodegeneration           8     -0.2817           -1.0886                 0.8068                    0.6250             0.1080              0
+        CGR_NEUROVASCULAR_IMMUNE_CD40              ALS  neurodegeneration           6      0.3228           -0.1118                 0.4347                    0.5000            -0.4367              0
+            CGR_OTHER_AGEING_PATHWAYS              ALS  neurodegeneration          10      0.2046           -0.1486                 0.3532                    0.4000            -0.1302              0
+        CGR_TELOMERE_GENOME_STABILITY              ALS  neurodegeneration           1     -0.6525           -0.3936                -0.2589                    1.0000                NaN              0
+             CGR_APOPTOSIS_SENESCENCE              ALS  neurodegeneration           8      0.1723            0.2919                -0.1197                    0.3750            -0.5177              0
+        CGR_NEUROVASCULAR_IMMUNE_CD40              ALZ  neurodegeneration           6      0.3228           -0.6153                 0.9382                    0.5000             0.6327              0
+             CGR_APOPTOSIS_SENESCENCE              ALZ  neurodegeneration           8      0.1723           -0.5949                 0.7672                    0.3750             0.0750              0
+                   CGR_MITO_REDOX_NAD              ALZ  neurodegeneration          10      0.2159           -0.5448                 0.7606                    0.4000            -0.0605              0
+CGR_EPIGENETIC_CHROMATIN_PROTEOSTASIS              ALZ  neurodegeneration          10     -0.2817            0.4528                -0.7345                    0.3000             0.2357              0
+        CGR_TELOMERE_GENOME_STABILITY              ALZ  neurodegeneration           1     -0.6525           -0.0384                -0.6141                    1.0000                NaN              0
+           CGR_SYNAPTIC_LTP_GLUTAMATE              ALZ  neurodegeneration           6      0.4411            0.5806                -0.1394                    0.6667             0.7117              0
+            CGR_OTHER_AGEING_PATHWAYS              ALZ  neurodegeneration          10      0.2046            0.2771                -0.0725                    0.4000             0.0188              0
+        CGR_NEUROVASCULAR_IMMUNE_CD40              LBD   ageing-benchmark           6      0.3228           -0.6990                 1.0218                    0.3333            -0.1665              0
+                   CGR_MITO_REDOX_NAD              LBD   ageing-benchmark          10      0.2159           -0.4062                 0.6221                    0.5000             0.1884              0
+CGR_EPIGENETIC_CHROMATIN_PROTEOSTASIS              LBD   ageing-benchmark          10     -0.2817            0.3051                -0.5868                    0.5000             0.1922              0
+        CGR_TELOMERE_GENOME_STABILITY              LBD   ageing-benchmark           1     -0.6525           -1.2365                 0.5840                    1.0000                NaN              0
+             CGR_APOPTOSIS_SENESCENCE              LBD   ageing-benchmark           8      0.1723           -0.1466                 0.3189                    1.0000             0.7879              0
+            CGR_OTHER_AGEING_PATHWAYS              LBD   ageing-benchmark          10      0.2046           -0.0025                 0.2071                    0.4000             0.2557              0
+           CGR_SYNAPTIC_LTP_GLUTAMATE              LBD   ageing-benchmark           6      0.4411            0.2748                 0.1664                    0.5000             0.3688              0
+        CGR_TELOMERE_GENOME_STABILITY         LIFESPAN          longevity           1     -0.6525            0.9636                -1.6161                    0.0000                NaN              0
+           CGR_SYNAPTIC_LTP_GLUTAMATE         LIFESPAN          longevity           6      0.4411           -0.7830                 1.2241                    0.5000             0.5011              0
+        CGR_NEUROVASCULAR_IMMUNE_CD40         LIFESPAN          longevity           6      0.3228           -0.6711                 0.9939                    0.5000            -0.7294              0
+             CGR_APOPTOSIS_SENESCENCE         LIFESPAN          longevity           8      0.1723           -0.6059                 0.7782                    0.7500            -0.1167              0
+CGR_EPIGENETIC_CHROMATIN_PROTEOSTASIS         LIFESPAN          longevity          10     -0.2817            0.0805                -0.3622                    0.5000            -0.1382              0
+                   CGR_MITO_REDOX_NAD         LIFESPAN          longevity          10      0.2159            0.1060                 0.1098                    0.6000            -0.3843              0
+            CGR_OTHER_AGEING_PATHWAYS         LIFESPAN          longevity          10      0.2046            0.1699                 0.0347                    0.6000            -0.0697              0
+        CGR_TELOMERE_GENOME_STABILITY         VASC_NCD   ageing-benchmark           1     -0.6525            2.1544                -2.8069                    0.0000                NaN              0
+CGR_EPIGENETIC_CHROMATIN_PROTEOSTASIS         VASC_NCD   ageing-benchmark          10     -0.2817            0.4313                -0.7130                    0.4000            -0.3197              0
+                   CGR_MITO_REDOX_NAD         VASC_NCD   ageing-benchmark          10      0.2159           -0.1770                 0.3928                    0.2000            -0.1538              0
+           CGR_SYNAPTIC_LTP_GLUTAMATE         VASC_NCD   ageing-benchmark           6      0.4411            0.7714                -0.3303                    0.8333             0.6608              0
+        CGR_NEUROVASCULAR_IMMUNE_CD40         VASC_NCD   ageing-benchmark           6      0.3228            0.4164                -0.0936                    0.5000            -0.4969              0
+             CGR_APOPTOSIS_SENESCENCE         VASC_NCD   ageing-benchmark           8      0.1723            0.1031                 0.0692                    0.3750            -0.2673              0
+            CGR_OTHER_AGEING_PATHWAYS         VASC_NCD   ageing-benchmark          10      0.2046            0.1682                 0.0365                    0.7000             0.3238              0
+
+5B. Disorder-Specific CGR v2 6-Sub-Axis Mean Stouffer Z Matrix (Disorders & Ageing Benchmarks):
+         Trait  APOPTOSIS_SENESCENCE  EPIGENETIC_CHROMATIN_PROTEOSTASIS  MITO_REDOX_NAD  NEUROVASCULAR_IMMUNE_CD40  OTHER_AGEING_PATHWAYS  SYNAPTIC_LTP_GLUTAMATE  TELOMERE_GENOME_STABILITY
+    ADHD_EARLY                -1.292                             -0.167           0.660                     -0.643                 -0.012                   0.345                     -0.686
+     ADHD_LATE                -0.602                              0.121           0.300                     -0.442                 -0.458                   0.385                     -1.136
+           ALS                 0.292                             -1.089          -0.828                     -0.112                 -0.149                  -0.367                     -0.394
+           ALZ                -0.595                              0.453          -0.545                     -0.615                  0.277                   0.581                     -0.038
+        ANX_CC                 0.650                              0.143           1.112                      1.933                  0.233                   0.832                      1.657
+ANX_STROM_2026                 0.667                              0.145           1.107                      1.933                  0.229                   0.850                      1.705
+         AN_BP                -0.483                             -0.868           0.564                     -0.301                 -0.012                  -0.611                      1.202
+ AN_BROAD_2026                 0.163                             -1.394          -0.024                      0.733                  0.634                   0.212                     -2.528
+ AN_RESTRICTED                -1.180                             -0.441           0.885                      0.251                  0.172                  -0.468                     -1.992
+           ASD                 0.809                              0.206           0.832                      0.292                  0.991                   0.438                      1.102
+ BE_BROAD_2026                -0.405                             -0.841          -0.063                     -0.290                 -0.090                  -0.182                     -0.375
+       BIP_EAS                 0.034                             -0.149          -0.636                      0.572                  0.552                   1.345                     -2.633
+       BIP_EUR                -0.451                              0.104          -0.043                      0.382                  0.424                   1.148                     -4.457
+      BPD_2025                 0.539                             -0.745           0.325                     -0.153                  0.605                   1.016                      1.569
+  BPD_NOBIPSCZ                 0.296                             -0.718           0.081                      0.388                  0.595                   0.913                      0.843
+      HOARDING                 0.481                              0.488           0.533                     -0.213                 -0.099                   0.165                      0.123
+           LBD                -0.147                              0.305          -0.406                     -0.699                 -0.002                   0.275                     -1.236
+      LIFESPAN                -0.606                              0.081           0.106                     -0.671                  0.170                  -0.783                      0.964
+           MDD                 0.955                              0.089           0.058                      0.544                  0.445                   0.813                      1.171
+        MDD_EO                 0.857                             -0.113           0.517                      0.885                 -0.048                  -0.302                      1.376
+    MDD_FEMALE                 0.270                              0.291          -0.267                      0.782                 -0.278                   1.132                     -1.269
+        MDD_LO                -0.009                             -0.305          -0.553                     -0.136                  0.245                  -0.629                     -2.074
+      MDD_MALE                 0.028                             -0.515           0.028                     -0.141                  0.160                   0.361                      0.259
+    MDD_TRD_HC                 0.085                             -0.685          -0.147                     -0.456                  0.405                  -0.283                      0.292
+           OCD                 0.468                              0.220           0.014                      0.961                  0.518                   0.258                     -1.773
+          PTSD                 1.071                             -0.658          -0.374                      0.686                  0.048                   0.481                      0.578
+   SCZ2026_EAS                 0.924                             -0.538          -0.080                      0.625                  0.126                   1.550                     -1.634
+   SCZ2026_EUR                 0.627                             -0.491           0.509                      0.699                  0.258                   1.293                     -1.698
+      SCZ_CLOZ                 0.018                             -0.314           0.589                      0.480                  0.188                   0.967                     -3.196
+       SCZ_TRS                 0.039                             -0.314           0.589                      0.480                  0.191                   0.972                     -3.197
+          TICS                 0.586                              0.222           0.033                      0.476                 -0.473                  -0.681                      1.510
+      VASC_NCD                 0.103                              0.431          -0.177                      0.416                  0.168                   0.771                      2.154
+
+[SECTION 6] MODULE 4 — TOP 25 PATHWAY-LEVEL POS-SPLIT-A POLARITY INVERSIONS (|Delta_Z| RANKED)
+----------------------------------------------------------------------------------------------------------------------
+Ageing_Biomarker                                         Pathway                        CGR_v2_SubAxis  AdultPsy_Mean_Z  Biomarker_Z  Delta_Z  Abs_Delta_Z       Sign_Status
+             ALZ                              REACTOME_MITOPHAGY                    CGR_MITO_REDOX_NAD           0.4467      -4.3049   4.7516       4.7516 OPPOSITE_POLARITY
+        LIFESPAN  GOBP_INTRINSIC_APOPTOTIC_SIGNALING_PATHWAY_ALL              CGR_APOPTOSIS_SENESCENCE           0.5907      -3.7408   4.3315       4.3315 OPPOSITE_POLARITY
+        LIFESPAN KEGG_NICOTINATE_AND_NICOTINAMIDE_METABOLISM_ALL                    CGR_MITO_REDOX_NAD          -0.1718       3.2999  -3.4717       3.4717 OPPOSITE_POLARITY
+        LIFESPAN                  HALLMARK_INFLAMMATORY_RESPONSE         CGR_NEUROVASCULAR_IMMUNE_CD40           0.5110      -2.8374   3.3483       3.3483 OPPOSITE_POLARITY
+        LIFESPAN                         REACTOME_COMPLEMENT_ALL         CGR_NEUROVASCULAR_IMMUNE_CD40           0.8815      -2.3578   3.2393       3.2393 OPPOSITE_POLARITY
+             ALZ      GOBP_REGULATION_OF_CELLULAR_SENESCENCE_ALL              CGR_APOPTOSIS_SENESCENCE           0.1181      -3.0587   3.1768       3.1768 OPPOSITE_POLARITY
+             ALZ   REACTOME_ACTIVATION_OF_INNATE_IMMUNE_RESPONSE         CGR_NEUROVASCULAR_IMMUNE_CD40           0.0586      -2.9671   3.0257       3.0257 OPPOSITE_POLARITY
+        LIFESPAN                              REACTOME_MITOPHAGY                    CGR_MITO_REDOX_NAD           0.4467      -2.5754   3.0221       3.0221 OPPOSITE_POLARITY
+             ALZ            HALLMARK_PI3K_AKT_MTOR_SIGNALING_ALL CGR_EPIGENETIC_CHROMATIN_PROTEOSTASIS          -0.3854       2.6097  -2.9951       2.9951 OPPOSITE_POLARITY
+             ALS                                    KEGG_LTP_ALL            CGR_SYNAPTIC_LTP_GLUTAMATE           1.4275      -1.5327   2.9602       2.9602 OPPOSITE_POLARITY
+             ALZ          HALLMARK_OXIDATIVE_PHOSPHORYLATION_ALL                    CGR_MITO_REDOX_NAD           0.3515      -2.5482   2.8997       2.8997 OPPOSITE_POLARITY
+             ALS                         REACTOME_COMPLEMENT_ALL         CGR_NEUROVASCULAR_IMMUNE_CD40           0.8815      -1.9700   2.8515       2.8515 OPPOSITE_POLARITY
+        VASC_NCD                           REACTOME_TELOMERE_ALL         CGR_TELOMERE_GENOME_STABILITY          -0.6525       2.1544  -2.8069       2.8069 OPPOSITE_POLARITY
+        VASC_NCD            HALLMARK_PI3K_AKT_MTOR_SIGNALING_ALL CGR_EPIGENETIC_CHROMATIN_PROTEOSTASIS          -0.3854       2.3741  -2.7595       2.7595 OPPOSITE_POLARITY
+        LIFESPAN                               SAUL_SEN_MAYO_ALL             CGR_OTHER_AGEING_PATHWAYS          -0.4862       2.1755  -2.6617       2.6617 OPPOSITE_POLARITY
+             ALS                                 HLA_COMPLEX_ALL             CGR_OTHER_AGEING_PATHWAYS           0.0340       2.6906  -2.6566       2.6566     SAME_POLARITY
+             ALS    REACTOME_INTRINSIC_PATHWAY_FOR_APOPTOSIS_ALL              CGR_APOPTOSIS_SENESCENCE           1.3440      -1.1866   2.5306       2.5306 OPPOSITE_POLARITY
+        LIFESPAN                                  MONOAMINES_ALL             CGR_OTHER_AGEING_PATHWAYS           0.4550      -2.0588   2.5138       2.5138 OPPOSITE_POLARITY
+             LBD   REACTOME_ACTIVATION_OF_INNATE_IMMUNE_RESPONSE         CGR_NEUROVASCULAR_IMMUNE_CD40           0.0586      -2.4505   2.5091       2.5091 OPPOSITE_POLARITY
+        LIFESPAN      GOBP_REGULATION_OF_SYNAPTIC_PLASTICITY_ALL            CGR_SYNAPTIC_LTP_GLUTAMATE           0.0965      -2.1562   2.2527       2.2527 OPPOSITE_POLARITY
+             LBD        WP_NAD_METABOLISM_SIRTUINS_AND_AGING_ALL                    CGR_MITO_REDOX_NAD           0.3475      -1.8826   2.2301       2.2301 OPPOSITE_POLARITY
+             LBD                         REACTOME_COMPLEMENT_ALL         CGR_NEUROVASCULAR_IMMUNE_CD40           0.8815      -1.3387   2.2202       2.2202 OPPOSITE_POLARITY
+        LIFESPAN    WANG_ADIPOGENIC_GENES_REPRESSED_BY_SIRT1_ALL CGR_EPIGENETIC_CHROMATIN_PROTEOSTASIS          -0.1756      -2.3871   2.2115       2.2115     SAME_POLARITY
+             LBD                                  MOOTHA_PGC_ALL             CGR_OTHER_AGEING_PATHWAYS          -0.2416       1.9337  -2.1753       2.1753 OPPOSITE_POLARITY
+             ALZ                                 ADULT_ASTRO_ALL             CGR_OTHER_AGEING_PATHWAYS          -0.0614       2.1138  -2.1752       2.1752 OPPOSITE_POLARITY
+
+[SECTION 7] MODULE 5 — EARLY- vs. LATE-ONSET & TREATMENT-RESISTANT PSYCHIATRIC SUBTYPE DIVERGENCE
+----------------------------------------------------------------------------------------------------------------------
+                       Comparison     Trait_A     Trait_B  n_pathways  Pearson_r    Pearson_p  Paired_t  Paired_t_p  signed_log_bm  ballistic_alignment                                        Max_Divergence_Pathway  Max_Delta_Z
+          Early_vs_Late_Onset_MDD      MDD_EO      MDD_LO          51     0.0626 6.627000e-01    2.4934     0.01601        0.04792              0.50000                 REACTOME_ACTIVATION_OF_INNATE_IMMUNE_RESPONSE       3.4680
+SCZ_General_vs_TreatmentResistant SCZ2026_EUR     SCZ_TRS          51     0.8115 5.121000e-13    1.0912     0.28040        0.70793              0.84615 REACTOME_ENERGY_DEPENDENT_REGULATION_OF_MTOR_BY_LKB1_AMPK_ALL       2.7448
+         SCZ_General_vs_Clozapine SCZ2026_EUR    SCZ_CLOZ          51     0.8122 4.724000e-13    1.1277     0.26480        0.70761              0.84615 REACTOME_ENERGY_DEPENDENT_REGULATION_OF_MTOR_BY_LKB1_AMPK_ALL       2.7442
+     SCZ_EUR_vs_EAS_CrossAncestry SCZ2026_EUR SCZ2026_EAS          51     0.9274 1.456000e-22    0.9571     0.34310        0.88012              1.00000                              WP_NAD_BIOSYNTHETIC_PATHWAYS_ALL       1.7528
+        OCD_vs_Hoarding_Inversion         OCD    HOARDING          51    -0.3379 1.532000e-02    0.3087     0.75880       -0.23098              0.38462                                  GOBP_CELLULAR_SENESCENCE_ALL      -4.3584
+        MDD_vs_PTSD_Internalizing         MDD        PTSD          51     0.4905 2.581000e-04    1.6072     0.11430        0.50694              0.84615                                        GOBP_GLUTAMATERGIC_ALL      -3.5499
+
+[SECTION 8] MODULE 6 — STUDY 106_SCZ_EPI 450K CpG & BLOOD/BRAIN DNAm CROSS-WALK FOR THE 19 STUDY 086 ANCHORS
+----------------------------------------------------------------------------------------------------------------------
+  Epigenetic Cross-Walk Diagnostics: {"blood_106_status": "LOADED(106AvA_v7_genomewide_gene_trajectories.csv, hits=19, z=None, p=None)", "brain_106_status": "LOADED(106AvE_v3_meta_pseudobulk_DE_genomewide.csv, hits=19, z=beta_re, p=p_re)", "cpg_meta_status": "LOADED(364384_entries|UNWRAPPED(cpg_map))", "mdd_082_brain_status": "LOADED(082AvC_v4_GSE213982_pseudobulk_DE_genomewide.csv, hits=18, z=log2fc_mdd, p=p_mdd)", "svb_loaded": true}
+    Gene          Anchor_Class  SvB_Best_Tier  SvB_Max_PPH4  CpG_450K_Count  Blood_106_Stat  Blood_106_P  SCZ_106_Brain_Stat  SCZ_106_Brain_P  MDD_082_Brain_Stat  MDD_082_Brain_P
+    CD40 Independent_Anchor_14  H2_FINEMAPPED        0.9860              15             NaN          NaN              0.1532         0.012220             -0.6556         0.163400
+   EP300 Independent_Anchor_14 H1_ASSOCIATION        0.3482              16             NaN          NaN              0.0315         0.486800             -0.8787         0.116100
+SLC25A12 Independent_Anchor_14 H1_ASSOCIATION        0.6667              14             NaN          NaN             -0.0247         0.701800              0.5060         0.086570
+  PTPMT1 Independent_Anchor_14 H1_ASSOCIATION        0.4575              11             NaN          NaN             -0.0585         0.229700             -1.2633         0.002962
+   MAP1A Independent_Anchor_14 H1_ASSOCIATION        0.4350               9             NaN          NaN              0.0391         0.445200             -0.6690         0.008717
+    NOS2 Independent_Anchor_14 H1_ASSOCIATION        0.7775              16             NaN          NaN             -0.1003         0.115600              0.2845         0.355100
+    TNKS Independent_Anchor_14 H1_ASSOCIATION        0.3756              26             NaN          NaN              0.0659         0.121100             -0.8465         0.304600
+SLC25A17 Independent_Anchor_14 H1_ASSOCIATION        0.8899              21             NaN          NaN             -0.0822         0.043280              0.1743         0.012140
+  PPP3CA Independent_Anchor_14 H1_ASSOCIATION        0.2218              36             NaN          NaN              0.0597         0.186300             -0.3065         0.001033
+    GNB2 Independent_Anchor_14 H1_ASSOCIATION        0.1426              26             NaN          NaN              0.1026         0.012720             -0.8023         0.009053
+   MRPS7 Independent_Anchor_14 H1_ASSOCIATION        0.6925               8             NaN          NaN             -0.1015         0.010130             -1.3232         0.006635
+   CIAO1 Independent_Anchor_14 H1_ASSOCIATION        0.0646              15             NaN          NaN              0.0062         0.884000              0.5475         0.024360
+   COX8A Independent_Anchor_14 H1_ASSOCIATION        0.2531              11             NaN          NaN             -0.1346         0.019090             -1.0098         0.008825
+   PPP6C Independent_Anchor_14 H1_ASSOCIATION        0.6684               5             NaN          NaN              0.0146         0.656500             -1.2405         0.124400
+   MAPK3            CS95_Hub_5 H1_ASSOCIATION        0.6029              11             NaN          NaN              0.1813         0.000393             -0.5707         0.027760
+    RHOA            CS95_Hub_5       UNMAPPED           NaN              17             NaN          NaN              0.0470         0.263900             -0.2465         0.013840
+   PBRM1            CS95_Hub_5       UNMAPPED           NaN               7             NaN          NaN              0.0373         0.418600             -1.5057         0.044880
+     C4A            CS95_Hub_5       UNMAPPED           NaN               7             NaN          NaN              0.0463         0.088310                 NaN              NaN
+    DRD2            CS95_Hub_5       UNMAPPED           NaN              22             NaN          NaN             -0.0394         0.413700              0.9100         0.018650
+
+[SECTION 9] CGR v2 MECHANISTIC & EPISTEMIC SYNTHESIS LEDGER
+----------------------------------------------------------------------------------------------------------------------
+  - Total Psychiatric x Ageing Biomarker Pairs Evaluated            : 130
+  - Pairs Passing BH-FDR <= 0.05                                    : 0
+  - Pairs Showing High Sign Cancellation (>= 0.50)                  : 124
+  - Combined Matrix Rank-1 Variance Fraction                        : 0.269 (EXCESS_RANK_DETECTED)
+  - Pos-Split-A Cone Quarantine Enforced                            : True (Psychiatric liability NEVER pooled with late-life clocks/longevity)
+  - Epistemic Lock Enforcement                                      : BAR_INCREMENT=0 (51D CAT(0) retired; H1 pathway triangulation only)
+
+[SECTION 10] DEVIATIONS, PENDING EXTERNAL ASSETS & DIAGNOSTICS
+----------------------------------------------------------------------------------------------------------------------
+  - [PENDING_EXTERNAL] GRIMAGE_ACCEL 51-pathway CSV absent (McCartney 2021 (Edinburgh DataShare 10283/3645)).
+  - [PENDING_EXTERNAL] PHENOAGE_ACCEL 51-pathway CSV absent (McCartney 2021 (Edinburgh DataShare 10283/3645)).
+  - [PENDING_EXTERNAL] HANNUM_ACCEL 51-pathway CSV absent (McCartney 2021 (Edinburgh DataShare 10283/3645)).
+  - [PENDING_EXTERNAL] HORVATH_IEAA 51-pathway CSV absent (McCartney 2021 (Edinburgh DataShare 10283/3645)).
+  - [PENDING_EXTERNAL] TELOMERE_LENGTH 51-pathway CSV absent (Codd 2021 (EBI GWAS Catalog GCST90018974)).
+  - [PENDING_EXTERNAL] HEALTHSPAN 51-pathway CSV not yet cached; Zenodo 1302861 verified online (1 files).
+  - [PENDING_EXTERNAL] BRAIN_AGE_GAP 51-pathway CSV absent (Kaufmann / Smith Brain-AGE MRI GWAS).
+
+[SECTION 11] OUTPUT FILES & SHA-256 REPRODUCIBILITY MANIFEST
+----------------------------------------------------------------------------------------------------------------------
+  1ac5e9f2e48ba4be33b4b1ce42035577bf0b3908de9db476503882cd47449aa6  086SvD_v3_19anchors_epigenetic_crosswalk.csv
+  3041cc80628afbe352c7fc8e9e89539118c883eedde2376fb12638108ca65560  086SvD_v3_CGR_v2_subaxis_decomposition.csv
+  b1947124f9aea931b43e475e60a1d1ca3dc78a2ddd25005d91abe3c9c8f5a4b0  086SvD_v3_biomarker_registry.csv
+  609c2b9e372d9bdac2293891e3e3f506c297ff46c32ba641d270bab61a8f1a34  086SvD_v3_disorder_by_subaxis_matrix.csv
+  eac507497ff0e9002c9e160ba00f6bf985e95ead53bf90fd4d5ff352be065ad1  086SvD_v3_dual_ledger.json
+  ad3f14bed0260a6534feb897e59aa7b1228e3fbc8b34dacce2f85336c890c3df  086SvD_v3_pathway_polarity_inversions.csv
+  35a0c96417a323b45e4252c8d84a26cebc51ed93cb14ac049288d776604c348e  086SvD_v3_psych_vs_ageing_triangulation.csv
+  2052dbe39de971db6e63596764a486e59bc5a9e6b1ff75b97329e094691d4b37  086SvD_v3_subtype_ageing_divergence.csv
+  b113151d34b5ec11d4bc1c4e51328896aa9f5801a046568be18698748aad217c  Fig1_086SvD_v3_psych_vs_ageing_triangulation.pdf
+  648c0534dd763298be33396b16eb59f39708baa6e8aacdee4748e334a8c03e03  Fig1_086SvD_v3_psych_vs_ageing_triangulation.png
+  1d92b0c0ab3cdde25066ce859d69255e09fe2bf8d59d8c997fb75c3be542a031  Fig2_086SvD_v3_CGR_v2_subaxis_split.pdf
+  27f8f3eaa03a572518529910267db654334bfa27e5bdb5f985ad97f674d3e7e5  Fig2_086SvD_v3_CGR_v2_subaxis_split.png
+  00302a9d6141f7d4feccd2cd8e2f243ebdb2140c961ee6e8a15b750aee437330  Fig3_086SvD_v3_pathway_polarity_scatter.pdf
+  57ee6af6516307870efbea8098ddd6864568f55edc406955fba36ae14f9486d4  Fig3_086SvD_v3_pathway_polarity_scatter.png
+  4b4b3c2e8a42a299bd13b524d603943431a8e0ab32a89f3ed54491a442116164  Fig4_086SvD_v3_anchor_450k_cpg_density.pdf
+  2c5917966d17daa33313bc4db4a7b53078e1f8d4803d5347818e4cea43ea6b62  Fig4_086SvD_v3_anchor_450k_cpg_density.png
+======================================================================================================================

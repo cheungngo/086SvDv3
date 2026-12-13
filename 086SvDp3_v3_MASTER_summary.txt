@@ -1,0 +1,290 @@
+============================================================================================================================
+STUDY 086SvDp3 (v3.0-Enter-SixTrack-Validation) — 14-SECTION MASTER SUMMARY
+Six-Track Public-Data Validation Program for Study 086SvD v3.0 Findings #2 through #7
+Epistemic Lock: BAR_INCREMENT=0 | bot_MISS != 0.0 | Strict Pos-Split-A Cone Quarantine
+============================================================================================================================
+
+[SECTION 0] RUN METADATA & ENGINE VERSIONS
+----------------------------------------------------------------------------------------------------------------------------
+Timestamp UTC     : 2026-12-12 07:56:30 UTC
+Elapsed Seconds   : 49.88s
+cgr_enter Engine  : installed:cgr_enter(5.1.0)
+enter_twas Engine : installed:enter_twas(1.4.0)
+086S v3.0 Source  : /content/drive/MyDrive/Dr Uccello/00_Studies/086_PsyDx_Rerun/086S_EnterTWAS_v3_results/tables/S1_enrichment_51pathways_all.csv
+
+[SECTION 1] SIX-TRACK FALSIFICATION GO / NO-GO SCORECARD (TRACKS A–F)
+----------------------------------------------------------------------------------------------------------------------------
+                       Track                                                             Criterion                                                                Observed                               Status
+       Track_A_Psychosis_LBD          LBD > ALZ contrast (Steiger + LOO) & >=3 psych traits p<0.05                    n_p05=5, omni_dR=0.3056, omni_p=0.1025, LOO_pos=True PASS_PATHWAY_PROXY(NEEDS_LAVA_COLOC)
+  Track_B_Mitophagy_Apop_NAD    >=2/3 inverted axes replicate in >=3 external clocks + cis-pQTL MR                   opp_LIFE=7/8, binom_p05=4, ext_clocks=0/7, targets=12         PENDING_EXTERNAL_CLOCKS_PQTL
+Track_C_19Anchors_Decoupling       MRPS7/COX8A concordant & MAPK3/SLC25A17 inverted across SCZ/MDD                        concordant=2, inverted=3, rho_blood_brain=0.0193                                 PASS
+        Track_D_MDD_EO_vs_LO          MDD_EO vs MDD_LO orthogonal (|r|<0.20) & TRD_HC LO-selective                  r=0.0626, partial_r(LO,TRD|EO)=0.5728, steiger_fdr05=1     PASS_PATHWAY_PROXY(NEEDS_WMH_MR)
+     Track_E_OCD_vs_Hoarding      Negative r survives power-matched (>90% neg), LOO & double-resid                 r=-0.3379, pm_neg=1.0, LOO_neg=True, r_LIFE_both=0.3167                   PASS_POWER_MATCHED
+    Track_F_SCZ_EAS_TRS_AMPK EUR-EAS r>0.85 & TRS_residual retains LKB1_AMPK_MTOR (nominal p<0.05) r_EA=0.9274, AMPK_Z=-2.7139, PanSCZ_Z=-2.6646, p=0.00665, minFDR=0.3091                PASS_NOMINAL_RESIDUAL
+
+[SECTION 2] TRACK A (#2) — PSYCHOSIS/BIP & OMNIBUS x LBD vs. ALZ/ALS (STEIGER + BOOT CI + LOO)
+----------------------------------------------------------------------------------------------------------------------------
+  Diagnostics: {"gwas_catalog_lbd_probe": "UNREACHABLE", "loo_all_positive_delta_r": true, "mean_delta_r_LBD_minus_ALZ": 0.2736, "n_loci_audited": 11, "n_psych_traits_lbd_p05": 5, "n_steiger_lbd_gt_alz_p05": 2, "omnibus_delta_r_LBD_ALZ": 0.3056, "omnibus_steiger_p_ALZ": 0.1025}
+           Psych_Trait  r_LBD    p_LBD  Canc_LBD   r_ALZ  Delta_r_LBD_ALZ   Boot_CI95_dR  Steiger_Z_ALZ  Steiger_p_ALZ   r_ALS  Delta_r_LBD_ALS  Steiger_p_ALS
+               BIP_EUR 0.4262 0.001820    0.4187  0.1431           0.2831 [-0.112,0.665]          1.526        0.12700 -0.1706           0.5968       0.006022
+           SCZ2026_EUR 0.3766 0.006450    0.4496 -0.0118           0.3885  [0.065,0.787]          2.016        0.04381 -0.1927           0.5693       0.009442
+           SCZ2026_EAS 0.4205 0.002122    0.3431 -0.0200           0.4406  [0.050,0.786]          2.304        0.02121 -0.1587           0.5793       0.007689
+               SCZ_TRS 0.3130 0.025310    0.5230  0.1837           0.1293 [-0.254,0.549]          0.683        0.49450 -0.2027           0.5157       0.019630
+              SCZ_CLOZ 0.3108 0.026430    0.5251  0.1841           0.1267 [-0.296,0.537]          0.669        0.50340 -0.2077           0.5185       0.019010
+OMNIBUS_PSYCHOSIS_MEAN 0.4172 0.002320    0.4214  0.1116           0.3056 [-0.091,0.699]          1.633        0.10250 -0.2115           0.6287       0.003945
+
+  2B. CGR v2 Sub-Axis Breakdown of Psychosis-Mean x LBD vs. ALZ:
+                   CGR_v2_SubAxis  n_pathways  Psych_Mean_Z  LBD_Mean_Z  ALZ_Mean_Z  SignConc_Psy_LBD  r_Psy_LBD  r_Psy_ALZ
+             APOPTOSIS_SENESCENCE           8        0.2314     -0.1466     -0.5949            0.7500     0.6377     0.1142
+EPIGENETIC_CHROMATIN_PROTEOSTASIS           5       -0.2665      0.2506     -0.0267            0.4000    -0.4617     0.2484
+                   MITO_REDOX_NAD          10        0.3125     -0.4062     -0.5448            0.7000     0.2942    -0.3769
+        NEUROVASCULAR_IMMUNE_CD40           5        0.6055     -0.9980     -1.0055            0.2000    -0.2682     0.9006
+           SYNAPTIC_LTP_GLUTAMATE           6        1.1861      0.2748      0.5806            0.6667     0.5682     0.8681
+        TELOMERE_GENOME_STABILITY           1       -2.8364     -1.2365     -0.0384            1.0000        NaN        NaN
+
+  2C. Leave-One-SubAxis-Out (LOO) Sensitivity on Omnibus Delta_r(LBD - ALZ):
+                  Dropped_SubAxis  n_kept  LOO_r_LBD  LOO_r_ALZ  LOO_Delta_r  LOO_Steiger_Z  LOO_Steiger_p
+             APOPTOSIS_SENESCENCE      43     0.3853     0.1132       0.2721          1.335        0.18200
+EPIGENETIC_CHROMATIN_PROTEOSTASIS      46     0.4629     0.1025       0.3604          1.869        0.06162
+                   MITO_REDOX_NAD      41     0.4626     0.2482       0.2144          1.133        0.25730
+        NEUROVASCULAR_IMMUNE_CD40      46     0.4981     0.0823       0.4158          2.068        0.03864
+           SYNAPTIC_LTP_GLUTAMATE      45     0.3727    -0.0356       0.4083          1.898        0.05774
+        TELOMERE_GENOME_STABILITY      50     0.3951     0.1182       0.2769          1.458        0.14490
+
+[SECTION 3] TRACK A (SUPP) — EMPIRICAL MULTI-TIER LBD / SYNAPTIC / LYSOSOMAL LOCUS AUDIT
+----------------------------------------------------------------------------------------------------------------------------
+   Gene       SvB_Tier  SvB_Max_PPH4 Bryois_CellType  Bryois_P  SCZ_Brain_Beta  SCZ_Brain_P  MDD_Brain_LFC  MDD_Brain_P  Blood_FEP_P                                   Source_Tiers
+   SNCA       UNMAPPED           NaN        UNMAPPED       NaN          0.0426     0.424400        -0.3319     0.012020      0.59950             106AvE_SCZ+082AvC_MDD+106AvA_Blood
+    GBA       UNMAPPED           NaN        UNMAPPED       NaN         -0.1394     0.002671        -1.4062     0.007490      0.85080             106AvE_SCZ+082AvC_MDD+106AvA_Blood
+TMEM175       UNMAPPED           NaN        UNMAPPED       NaN         -0.0255     0.602200         0.1961     0.101700      0.17390             106AvE_SCZ+082AvC_MDD+106AvA_Blood
+   BIN1       UNMAPPED           NaN        UNMAPPED       NaN          0.0764     0.069590        -1.0878     0.055690      0.88300             106AvE_SCZ+082AvC_MDD+106AvA_Blood
+   APOE       UNMAPPED           NaN        UNMAPPED       NaN         -0.0736     0.433300        -1.7677     0.023460      0.32550             106AvE_SCZ+082AvC_MDD+106AvA_Blood
+   MAPT       UNMAPPED           NaN        UNMAPPED       NaN          0.0841     0.046640         0.5438     0.172300      0.56440             106AvE_SCZ+082AvC_MDD+106AvA_Blood
+   DRD2       UNMAPPED           NaN        UNMAPPED       NaN         -0.0394     0.413700         0.9100     0.018650      0.02772             106AvE_SCZ+082AvC_MDD+106AvA_Blood
+ GRIN2A       UNMAPPED           NaN        UNMAPPED       NaN         -0.0270     0.728800         0.8109     0.032230      0.65930             106AvE_SCZ+082AvC_MDD+106AvA_Blood
+   CD40  H2_FINEMAPPED        0.9860        UNMAPPED       NaN          0.1532     0.012220        -0.6556     0.163400      0.18740 086SvB_xQTL+106AvE_SCZ+082AvC_MDD+106AvA_Blood
+ PPP3CA H1_ASSOCIATION        0.2218        UNMAPPED       NaN          0.0597     0.186300        -0.3065     0.001033      0.89070 086SvB_xQTL+106AvE_SCZ+082AvC_MDD+106AvA_Blood
+  MAP1A H1_ASSOCIATION        0.4350        UNMAPPED       NaN          0.0391     0.445200        -0.6690     0.008717      0.07217 086SvB_xQTL+106AvE_SCZ+082AvC_MDD+106AvA_Blood
+
+[SECTION 4] TRACK B (#3) — 8 CORE POS-SPLIT-A INVERSIONS + BINOMIAL / WILCOXON + CLUSTER STRATIFICATION
+----------------------------------------------------------------------------------------------------------------------------
+  Diagnostics: {"n_binom_p05_opposite": 4, "n_external_clocks_cached": 0, "n_key_pathways_evaluated": 8, "n_key_pathways_opposite_lifespan": 7, "n_mr_targets_audited": 12, "n_wilcoxon_p05_shift": 8}
+                                        Pathway                           SubAxis             Inversion_Class  CorePsy_Mean_Z  LIFESPAN_Z  Delta_Psy_LIFE   ALZ_Z PsyTraits_Opp_LIFE  Binom_p_Opp  Wilcoxon_p_Shift  Opposite_Mean  ExtClocks_Rep
+                             REACTOME_MITOPHAGY                    MITO_REDOX_NAD CLUSTER_SELECTIVE_INVERSION          0.4467     -2.5754          3.0221 -4.3049              17/26      0.08432      2.980000e-08           True              0
+ GOBP_INTRINSIC_APOPTOTIC_SIGNALING_PATHWAY_ALL              APOPTOSIS_SENESCENCE CLUSTER_SELECTIVE_INVERSION          0.5907     -3.7408          4.3315 -1.4551              15/26      0.27860      2.980000e-08           True              0
+KEGG_NICOTINATE_AND_NICOTINAMIDE_METABOLISM_ALL                    MITO_REDOX_NAD CLUSTER_SELECTIVE_INVERSION         -0.1718      3.2999         -3.4717  0.4084              16/26      0.16350      2.980000e-08           True              0
+       WP_NAD_METABOLISM_SIRTUINS_AND_AGING_ALL                    MITO_REDOX_NAD    CONCORDANT_WITH_LIFESPAN          0.3475      2.4576         -2.1101 -0.4515               8/26      0.98550      2.980000e-08          False              0
+                 HALLMARK_INFLAMMATORY_RESPONSE         NEUROVASCULAR_IMMUNE_CD40   PAN_PSYCHIATRIC_INVERSION          0.5110     -2.8374          3.3483 -1.0921              18/26      0.03776      2.980000e-08           True              0
+                        REACTOME_COMPLEMENT_ALL         NEUROVASCULAR_IMMUNE_CD40   PAN_PSYCHIATRIC_INVERSION          0.8815     -2.3578          3.2393  1.9221              19/26      0.01448      2.980000e-08           True              0
+         HALLMARK_OXIDATIVE_PHOSPHORYLATION_ALL                    MITO_REDOX_NAD   PAN_PSYCHIATRIC_INVERSION          0.3515     -1.4196          1.7711 -2.5482              18/26      0.03776      2.980000e-08           True              0
+           HALLMARK_PI3K_AKT_MTOR_SIGNALING_ALL EPIGENETIC_CHROMATIN_PROTEOSTASIS   PAN_PSYCHIATRIC_INVERSION         -0.3854      0.9779         -1.3633  2.6097              18/26      0.03776      1.332000e-05           True              0
+
+  4B. Disorder-Cluster Stratified Mean Z & Opposite-LIFESPAN Fraction:
+                                        Pathway  LIFESPAN_Z  Psychosis_BIP_MeanZ  Psychosis_BIP_OppFrac  Internalizing_Mood_OCD_MeanZ  Internalizing_Mood_OCD_OppFrac  Neurodev_ED_MeanZ  Neurodev_ED_OppFrac
+                             REACTOME_MITOPHAGY      -2.575                1.781                   0.83                         0.062                            0.67              0.662                 1.00
+ GOBP_INTRINSIC_APOPTOTIC_SIGNALING_PATHWAY_ALL      -3.741                1.257                   0.67                         0.314                            0.44             -0.540                 0.25
+KEGG_NICOTINATE_AND_NICOTINAMIDE_METABOLISM_ALL       3.300               -0.484                   0.83                         0.236                            0.44             -0.084                 0.50
+       WP_NAD_METABOLISM_SIRTUINS_AND_AGING_ALL       2.458                0.954                   0.17                        -0.428                            0.56              1.394                 0.00
+                 HALLMARK_INFLAMMATORY_RESPONSE      -2.837                0.250                   0.50                         0.697                            0.67              0.607                 0.75
+                        REACTOME_COMPLEMENT_ALL      -2.358                1.824                   0.83                         1.233                            0.89             -0.314                 0.25
+         HALLMARK_OXIDATIVE_PHOSPHORYLATION_ALL      -1.420                0.377                   0.83                         0.243                            0.56              0.849                 1.00
+           HALLMARK_PI3K_AKT_MTOR_SIGNALING_ALL       0.978               -0.481                   0.67                         0.041                            0.56             -0.744                 0.75
+
+[SECTION 5] TRACK B (SUPP) — EMPIRICAL MULTI-TIER CGR v2 ENZYME/PROTEIN TARGET AUDIT (12 GENES)
+----------------------------------------------------------------------------------------------------------------------------
+  Gene                Axis           CGR_v2_Modulator      SvB_Tier  SvB_Max_PPH4 Bryois_CellType  Bryois_P  SCZ_Brain_Beta  SCZ_Brain_P  MDD_Brain_LFC  MDD_Brain_P  Blood_FEP_P                                   Source_Tiers
+ NAMPT      NAD_METABOLISM                   NR / NMN      UNMAPPED           NaN        UNMAPPED       NaN          0.1044      0.09851        -0.5178     0.000823      0.06458             106AvE_SCZ+082AvC_MDD+106AvA_Blood
+NMNAT1      NAD_METABOLISM                   NR / NMN      UNMAPPED           NaN        UNMAPPED       NaN          0.0790      0.06731         0.3639     0.037600      0.85130             106AvE_SCZ+082AvC_MDD+106AvA_Blood
+NMNAT2      NAD_METABOLISM                   NR / NMN      UNMAPPED           NaN        UNMAPPED       NaN         -0.0289      0.64360         1.7654     0.039550      0.43210             106AvE_SCZ+082AvC_MDD+106AvA_Blood
+ SIRT1      NAD_METABOLISM           Resveratrol / NR      UNMAPPED           NaN        UNMAPPED       NaN          0.0610      0.28690        -0.8138     0.087310      0.07590             106AvE_SCZ+082AvC_MDD+106AvA_Blood
+ SIRT3      NAD_METABOLISM          NR / Sulforaphane      UNMAPPED           NaN        UNMAPPED       NaN          0.0626      0.07382         0.1800     0.041400      0.55390             106AvE_SCZ+082AvC_MDD+106AvA_Blood
+ PARP1      NAD_METABOLISM               Nicotinamide      UNMAPPED           NaN        UNMAPPED       NaN         -0.0037      0.90110        -0.6805     0.013120      0.36780             106AvE_SCZ+082AvC_MDD+106AvA_Blood
+ PINK1           MITOPHAGY Urolithin-A / Sulforaphane      UNMAPPED           NaN        UNMAPPED       NaN         -0.0504      0.14830        -0.5302     0.007549      0.92650             106AvE_SCZ+082AvC_MDD+106AvA_Blood
+  PRKN           MITOPHAGY Urolithin-A / Sulforaphane      UNMAPPED           NaN        UNMAPPED       NaN          0.0385      0.34700        -1.3497     0.062800          NaN                          106AvE_SCZ+082AvC_MDD
+  BCL2 INTRINSIC_APOPTOSIS              Lithium / NAC      UNMAPPED           NaN        UNMAPPED       NaN          0.1035      0.07559         1.2947     0.022310      0.99250             106AvE_SCZ+082AvC_MDD+106AvA_Blood
+   BAX INTRINSIC_APOPTOSIS              Lithium / NAC      UNMAPPED           NaN        UNMAPPED       NaN         -0.1271      0.05432         1.5390     0.072450      0.02351             106AvE_SCZ+082AvC_MDD+106AvA_Blood
+   C4A   COMPLEMENT_IMMUNE    Minocycline / Quercetin      UNMAPPED           NaN        UNMAPPED       NaN          0.0463      0.08831            NaN          NaN      0.60080                        106AvE_SCZ+106AvA_Blood
+  CD40   COMPLEMENT_IMMUNE   Neurovascular-Glial CD40 H2_FINEMAPPED         0.986        UNMAPPED       NaN          0.1532      0.01222        -0.6556     0.163400      0.18740 086SvB_xQTL+106AvE_SCZ+082AvC_MDD+106AvA_Blood
+
+[SECTION 6] TRACK C (#4) — REPAIRED 19-ANCHOR MULTI-OMICS + BRYOIS CNS eQTL & BLOOD-BRAIN DECOUPLING
+----------------------------------------------------------------------------------------------------------------------------
+  Diagnostics: {"blood_status": "LOADED(106AvA_v7_genomewide_gene_trajectories.csv, hits=45, z=mean_Z_Stage1_FEP, p=simes_p_Stage1_FEP, vmp=None)", "bryois_status": "SCHEMA_MISMATCH(086SvC_v4_bryois_celltype_eqtls.csv)", "class_counts": {"MDD_BRAIN_SPECIFIC": 7, "NULL_OR_UNMAPPED": 6, "SCZ_BRAIN_SPECIFIC": 1, "SCZ_VS_MDD_INVERTED": 3, "TRANS_DIAGNOSTIC_CONCORDANT": 2}, "cpg_status": "LOADED(364384|UNWRAPPED(cpg_map))", "decoupling_audit": {"Blood_106_vs_SCZ_Brain": {"n": 19, "p": 0.9375, "rho": 0.0193, "sign_conc": 0.5789}, "CpG_450K_vs_SvB_PPH4": {"n": 15, "p": 0.28018, "rho": -0.2983, "sign_conc": 1.0}, "SCZ_Brain_vs_MDD_Brain": {"n": 18, "p": 0.93845, "rho": 0.0196, "sign_conc": 0.2222}}, "mdd_brain_status": "LOADED(082AvC_v4_GSE213982_pseudobulk_DE_genomewide.csv, hits=45, z=log2fc_mdd, p=p_mdd, vmp=None)", "n_scz_vs_mdd_inverted": 3, "n_trans_diagnostic_concordant": 2, "scz_brain_status": "LOADED(106AvE_v3_meta_pseudobulk_DE_genomewide.csv, hits=46, z=beta_re, p=p_re, vmp=None)"}
+    Gene                    CGR_v2_SubAxis                TrackC_Class       SvB_Tier  SvB_Max_PPH4 Bryois_Top_CT  Bryois_Min_P  CpG_450K  Blood_106_Stat  Blood_106_P  SCZ_106_Brain_Stat  SCZ_106_Brain_P  MDD_082_Brain_Stat  MDD_082_Brain_P
+    CD40         NEUROVASCULAR_IMMUNE_CD40          SCZ_BRAIN_SPECIFIC  H2_FINEMAPPED        0.9860      UNMAPPED           NaN        15          0.7358      0.18740              0.1532         0.012220             -0.6556         0.163400
+   EP300 EPIGENETIC_CHROMATIN_PROTEOSTASIS            NULL_OR_UNMAPPED H1_ASSOCIATION        0.3482      UNMAPPED           NaN        16          0.1652      0.97560              0.0315         0.486800             -0.8787         0.116100
+SLC25A12                    MITO_REDOX_NAD            NULL_OR_UNMAPPED H1_ASSOCIATION        0.6667      UNMAPPED           NaN        14         -0.1235      0.20020             -0.0247         0.701800              0.5060         0.086570
+  PTPMT1                    MITO_REDOX_NAD          MDD_BRAIN_SPECIFIC H1_ASSOCIATION        0.4575      UNMAPPED           NaN        11         -0.0063      0.95850             -0.0585         0.229700             -1.2633         0.002962
+   MAP1A            SYNAPTIC_LTP_GLUTAMATE          MDD_BRAIN_SPECIFIC H1_ASSOCIATION        0.4350      UNMAPPED           NaN         9          0.8152      0.07217              0.0391         0.445200             -0.6690         0.008717
+    NOS2         NEUROVASCULAR_IMMUNE_CD40            NULL_OR_UNMAPPED H1_ASSOCIATION        0.7775      UNMAPPED           NaN        16         -0.1459      0.34940             -0.1003         0.115600              0.2845         0.355100
+    TNKS         TELOMERE_GENOME_STABILITY            NULL_OR_UNMAPPED H1_ASSOCIATION        0.3756      UNMAPPED           NaN        26         -0.1323      0.89880              0.0659         0.121100             -0.8465         0.304600
+SLC25A17                    MITO_REDOX_NAD         SCZ_VS_MDD_INVERTED H1_ASSOCIATION        0.8899      UNMAPPED           NaN        21         -0.1411      0.05678             -0.0822         0.043280              0.1743         0.012140
+  PPP3CA            SYNAPTIC_LTP_GLUTAMATE          MDD_BRAIN_SPECIFIC H1_ASSOCIATION        0.2218      UNMAPPED           NaN        36         -0.2941      0.89070              0.0597         0.186300             -0.3065         0.001033
+    GNB2 EPIGENETIC_CHROMATIN_PROTEOSTASIS         SCZ_VS_MDD_INVERTED H1_ASSOCIATION        0.1426      UNMAPPED           NaN        26          0.1244      0.80040              0.1026         0.012720             -0.8023         0.009053
+   MRPS7                    MITO_REDOX_NAD TRANS_DIAGNOSTIC_CONCORDANT H1_ASSOCIATION        0.6925      UNMAPPED           NaN         8          0.4133      0.24230             -0.1015         0.010130             -1.3232         0.006635
+   CIAO1                    MITO_REDOX_NAD          MDD_BRAIN_SPECIFIC H1_ASSOCIATION        0.0646      UNMAPPED           NaN        15          0.0885      0.78930              0.0062         0.884000              0.5475         0.024360
+   COX8A                    MITO_REDOX_NAD TRANS_DIAGNOSTIC_CONCORDANT H1_ASSOCIATION        0.2531      UNMAPPED           NaN        11         -0.2014      0.89550             -0.1346         0.019090             -1.0098         0.008825
+   PPP6C EPIGENETIC_CHROMATIN_PROTEOSTASIS            NULL_OR_UNMAPPED H1_ASSOCIATION        0.6684      UNMAPPED           NaN         5         -0.0382      0.89780              0.0146         0.656500             -1.2405         0.124400
+   MAPK3              APOPTOSIS_SENESCENCE         SCZ_VS_MDD_INVERTED H1_ASSOCIATION        0.6029      UNMAPPED           NaN        11          0.0203      0.62980              0.1813         0.000393             -0.5707         0.027760
+    RHOA              APOPTOSIS_SENESCENCE          MDD_BRAIN_SPECIFIC       UNMAPPED           NaN      UNMAPPED           NaN        17         -0.2248      0.23230              0.0470         0.263900             -0.2465         0.013840
+   PBRM1 EPIGENETIC_CHROMATIN_PROTEOSTASIS          MDD_BRAIN_SPECIFIC       UNMAPPED           NaN      UNMAPPED           NaN         7         -0.4138      0.68760              0.0373         0.418600             -1.5057         0.044880
+     C4A         NEUROVASCULAR_IMMUNE_CD40            NULL_OR_UNMAPPED       UNMAPPED           NaN      UNMAPPED           NaN         7         -0.6949      0.60080              0.0463         0.088310                 NaN              NaN
+    DRD2            SYNAPTIC_LTP_GLUTAMATE          MDD_BRAIN_SPECIFIC       UNMAPPED           NaN      UNMAPPED           NaN        22          0.8946      0.02772             -0.0394         0.413700              0.9100         0.018650
+
+[SECTION 7] TRACK D (#5) — EARLY- vs. LATE-ONSET MDD ORTHOGONAL SUBTRACTION (TOP 15 + SUB-AXES)
+----------------------------------------------------------------------------------------------------------------------------
+  Diagnostics: {"max_abs_EO_minus_LO": 2.4522, "n_comparators_steiger_fdr05": 1, "n_comparators_steiger_p05": 2, "p_MDD_EO_vs_LO": 0.6627, "r_MDD_EO_vs_LO": 0.0626, "top_divergent_pathway": "REACTOME_ACTIVATION_OF_INNATE_IMMUNE_RESPONSE", "trd_triad": {"R2_full_LO_plus_EO": 0.3281, "R2_unique_EO": 0.0015, "R2_unique_LO": 0.3281, "partial_p_EO_TRD_ctrl_LO": 0.7435, "partial_p_LO_TRD_ctrl_EO": 1.121e-05, "partial_r_EO_TRD_ctrl_LO": -0.047, "partial_r_LO_TRD_ctrl_EO": 0.5728, "r_EO_vs_TRD": -0.0027, "r_LO_vs_TRD": 0.5715, "status": "EVALUATED"}}
+                                                      Pathway                           SubAxis  Z_MDD_EO  Z_MDD_LO  F_MDD_Shared  F_EO_minus_LO  Abs_EO_minus_LO
+                REACTOME_ACTIVATION_OF_INNATE_IMMUNE_RESPONSE         NEUROVASCULAR_IMMUNE_CD40    1.9616   -1.5064        0.3219         2.4522           2.4522
+                   GOBP_REGULATION_OF_CELLULAR_SENESCENCE_ALL              APOPTOSIS_SENESCENCE    2.4982   -0.9521        1.0933         2.4397           2.4397
+                                        REACTOME_TELOMERE_ALL         TELOMERE_GENOME_STABILITY    1.3760   -2.0737       -0.4933         2.4393           2.4393
+                       HALLMARK_OXIDATIVE_PHOSPHORYLATION_ALL                    MITO_REDOX_NAD    2.1815   -1.1025        0.7630         2.3221           2.3221
+                 WANG_ADIPOGENIC_GENES_REPRESSED_BY_SIRT1_ALL EPIGENETIC_CHROMATIN_PROTEOSTASIS   -1.6012    1.5566       -0.0315        -2.2329           2.2329
+                 REACTOME_INTRINSIC_PATHWAY_FOR_APOPTOSIS_ALL              APOPTOSIS_SENESCENCE    2.7377   -0.4032        1.6507         2.2210           2.2210
+                                 GOBP_CELLULAR_SENESCENCE_ALL              APOPTOSIS_SENESCENCE    2.0888   -0.6484        1.0185         1.9355           1.9355
+                                        WP_NAD_METABOLISM_ALL                    MITO_REDOX_NAD    1.7342   -0.9010        0.5892         1.8634           1.8634
+                                              HLA_COMPLEX_ALL             OTHER_AGEING_PATHWAYS   -0.2403    2.3827        1.5149        -1.8547           1.8547
+                                     REACTOME_CIRCADIAN_CLOCK             OTHER_AGEING_PATHWAYS    0.6807   -1.7809       -0.7780         1.7406           1.7406
+                        GOBP_CAMKK_AMPK_SIGNALING_CASCADE_ALL EPIGENETIC_CHROMATIN_PROTEOSTASIS    1.2129   -1.1938        0.0135         1.7018           1.7018
+                     WP_NAD_METABOLISM_SIRTUINS_AND_AGING_ALL                    MITO_REDOX_NAD    0.7131   -1.6147       -0.6375         1.6460           1.6460
+REACTOME_ENERGY_DEPENDENT_REGULATION_OF_MTOR_BY_LKB1_AMPK_ALL EPIGENETIC_CHROMATIN_PROTEOSTASIS    1.5148   -0.7880        0.5139         1.6283           1.6283
+                                              ADULT_OLIGO_ALL             OTHER_AGEING_PATHWAYS    2.8109    0.9032        2.6263         1.3489           1.3489
+                                            SAUL_SEN_MAYO_ALL             OTHER_AGEING_PATHWAYS   -1.5129    0.0314       -1.0476        -1.0920           1.0920
+
+  7B. CGR v2 Sub-Axis Decomposition of F(MDD_EO - MDD_LO):
+                          SubAxis  n_pathways  Mean_Z_EO  Mean_Z_LO  Mean_F_EO_minus_LO
+        TELOMERE_GENOME_STABILITY           1     1.3760    -2.0737              2.4393
+        NEUROVASCULAR_IMMUNE_CD40           5     0.9926    -0.2799              0.8998
+                   MITO_REDOX_NAD          10     0.5166    -0.5532              0.7565
+             APOPTOSIS_SENESCENCE           8     0.8566    -0.0091              0.6122
+EPIGENETIC_CHROMATIN_PROTEOSTASIS           5     0.1462    -0.3073              0.3206
+           SYNAPTIC_LTP_GLUTAMATE           6    -0.3025    -0.6288              0.2307
+            OTHER_AGEING_PATHWAYS          16    -0.1245     0.0950             -0.1552
+
+[SECTION 8] TRACK D (SUPP) — STEIGER BENCHMARKS (BH-FDR) & MDD_LO x MDD_TRD_HC TRIAD SUB-AXES
+----------------------------------------------------------------------------------------------------------------------------
+Comparator  n_pathways  r_MDD_EO  r_MDD_LO  Delta_r_LO_minus_EO  Steiger_Z_Diff  Steiger_p  Steiger_FDR
+  VASC_NCD          51   -0.1233   -0.0166               0.1066           0.542   0.588000       0.6773
+       LBD          51   -0.2715   -0.0012               0.2704           1.390   0.164600       0.3292
+       ALZ          51   -0.2046    0.0956               0.3002           1.525   0.127200       0.3292
+  LIFESPAN          51    0.2270   -0.1916              -0.4186          -2.126   0.033540       0.1342
+       ALS          48    0.0054    0.1153               0.1099           0.535   0.592600       0.6773
+MDD_FEMALE          51   -0.1093    0.1087               0.2180           1.104   0.269500       0.4312
+  MDD_MALE          51    0.2365    0.1958              -0.0407          -0.214   0.830900       0.8309
+MDD_TRD_HC          51   -0.0027    0.5715               0.5742           3.168   0.001534       0.0123
+
+  8B. CGR v2 Sub-Axis Alignment of MDD_LO vs. MDD_TRD_HC (vs. MDD_EO):
+                   CGR_v2_SubAxis  n_pathways  Mean_Z_LO  Mean_Z_TRD  Mean_Z_EO  SignConc_LO_TRD  r_LO_TRD
+             APOPTOSIS_SENESCENCE           8    -0.0091      0.0846     0.8566           0.5000    0.6679
+EPIGENETIC_CHROMATIN_PROTEOSTASIS           5    -0.3073     -0.9072     0.1462           1.0000    0.8855
+                   MITO_REDOX_NAD          10    -0.5532     -0.1473     0.5166           1.0000    0.9033
+        NEUROVASCULAR_IMMUNE_CD40           5    -0.2799     -0.5541     0.9926           0.8000    0.8809
+           SYNAPTIC_LTP_GLUTAMATE           6    -0.6288     -0.2834    -0.3025           0.8333    0.0266
+        TELOMERE_GENOME_STABILITY           1    -2.0737      0.2920     1.3760           0.0000       NaN
+
+[SECTION 9] TRACK E (#6) — OCD vs. HOARDING POWER-MATCHED, SUB-AXIS SPLIT & LOO SENSITIVITY
+----------------------------------------------------------------------------------------------------------------------------
+  Diagnostics: {"loo_all_negative": true, "p_OCD_vs_HOARDING": 0.01532, "partial_r_HOARDING_LIFE_ctrl_OCD": 0.3138, "partial_r_HOARDING_LIFE_ctrl_OCD_and_PsyMean": 0.3167, "perm_p_negative": 0.00997, "power_matched_ci95": [-0.4316, -0.1727], "power_matched_frac_negative": 1.0, "power_matched_median_r": -0.3058, "r_HOARDING_vs_LIFESPAN": 0.3989, "r_OCD_vs_HOARDING": -0.3379}
+                                        Pathway                           SubAxis   Z_OCD  Z_HOARDING  Delta_OCD_minus_HOARDING  Abs_Delta
+                   GOBP_CELLULAR_SENESCENCE_ALL              APOPTOSIS_SENESCENCE -2.1418      2.2166                   -4.3584     4.3584
+                       GOBP_SYNAPSE_PRUNING_ALL            SYNAPTIC_LTP_GLUTAMATE -2.6570      1.2708                   -3.9278     3.9278
+                        REACTOME_COMPLEMENT_ALL         NEUROVASCULAR_IMMUNE_CD40  2.7183     -0.3634                    3.0817     3.0817
+KEGG_NICOTINATE_AND_NICOTINAMIDE_METABOLISM_ALL                    MITO_REDOX_NAD -1.4247      1.2820                   -2.7067     2.7067
+     GOBP_REGULATION_OF_SYNAPTIC_PLASTICITY_ALL            SYNAPTIC_LTP_GLUTAMATE  1.4897     -1.1933                    2.6830     2.6830
+   REACTOME_CYTOKINE_SIGNALING_IN_IMMUNE_SYSTEM         NEUROVASCULAR_IMMUNE_CD40  0.7638     -1.9136                    2.6774     2.6774
+           HALLMARK_PI3K_AKT_MTOR_SIGNALING_ALL EPIGENETIC_CHROMATIN_PROTEOSTASIS -1.4093      1.2377                   -2.6470     2.6470
+                 HALLMARK_INFLAMMATORY_RESPONSE         NEUROVASCULAR_IMMUNE_CD40  2.0938     -0.5196                    2.6134     2.6134
+       WP_NAD_METABOLISM_SIRTUINS_AND_AGING_ALL                    MITO_REDOX_NAD -1.1195      1.4737                   -2.5932     2.5932
+     GOBP_REGULATION_OF_CELLULAR_SENESCENCE_ALL              APOPTOSIS_SENESCENCE -0.1727      2.3875                   -2.5602     2.5602
+   REACTOME_INTRINSIC_PATHWAY_FOR_APOPTOSIS_ALL              APOPTOSIS_SENESCENCE  2.8461      0.9084                    1.9377     1.9377
+                          REACTOME_TELOMERE_ALL         TELOMERE_GENOME_STABILITY -1.7726      0.1229                   -1.8955     1.8955
+
+  9B. CGR v2 Sub-Axis Divergence (OCD vs. HOARDING):
+                   CGR_v2_SubAxis  n_pathways  Mean_Z_OCD  Mean_Z_HOARDING  Delta_OCD_minus_HRD  Paired_t_p
+        TELOMERE_GENOME_STABILITY           1     -1.7726           0.1229              -1.8955         NaN
+        NEUROVASCULAR_IMMUNE_CD40           5      1.0725          -0.5436               1.6160     0.15060
+EPIGENETIC_CHROMATIN_PROTEOSTASIS           5     -0.3927           0.9603              -1.3530     0.02349
+                   MITO_REDOX_NAD          10      0.0141           0.5328              -0.5187     0.40420
+           SYNAPTIC_LTP_GLUTAMATE           6      0.2585           0.1651               0.0933     0.92070
+             APOPTOSIS_SENESCENCE           8      0.4683           0.4805              -0.0122     0.98820
+
+  9C. Leave-One-SubAxis-Out (LOO) Sensitivity on r(OCD, HOARDING):
+                  Dropped_SubAxis  n_kept  LOO_r_OCD_HRD   LOO_p
+             APOPTOSIS_SENESCENCE      43        -0.3434 0.02416
+EPIGENETIC_CHROMATIN_PROTEOSTASIS      46        -0.3253 0.02739
+                   MITO_REDOX_NAD      41        -0.2890 0.06685
+        NEUROVASCULAR_IMMUNE_CD40      46        -0.2912 0.04958
+           SYNAPTIC_LTP_GLUTAMATE      45        -0.3059 0.04102
+        TELOMERE_GENOME_STABILITY      50        -0.3543 0.01159
+
+[SECTION 10] TRACK F (#7) — SCZ EUR-EAS CONSERVATION & PAN-SCZ ORTHOGONALIZED TRS RESIDUALS (TOP 15)
+----------------------------------------------------------------------------------------------------------------------------
+  Diagnostics: {"TRS_PanSCZ_resid_LKB1_AMPK_Z": -2.6646, "TRS_resid_LKB1_AMPK_Z": -2.7139, "TRS_resid_LKB1_AMPK_p": 0.00665, "ballistic_EUR_vs_EAS": 1.0, "internal_consistency_r_TRS_CLOZ_overlap": 0.9997, "min_TRS_resid_BH_FDR": 0.3091, "n_ampk_mtor_genes_audited": 10, "p_SCZ_EUR_vs_EAS": 1.456e-22, "r_SCZ_EUR_vs_EAS": 0.9274, "r_deatt_EUR_vs_EAS": 0.9793}
+                                                                     Pathway                           SubAxis  Z_SCZ2026_EUR  Z_SCZ_TRS  TRS_Resid_Z  TRS_PanSCZ_Resid_Z  CLOZ_Resid_Z  TRS_Resid_p  TRS_Resid_FDR  Abs_Resid_Z
+               REACTOME_ENERGY_DEPENDENT_REGULATION_OF_MTOR_BY_LKB1_AMPK_ALL EPIGENETIC_CHROMATIN_PROTEOSTASIS         0.1896    -2.5552      -2.7139             -2.6646       -2.7182      0.00665         0.3091       2.7139
+                                                     REACTOME_COMPLEMENT_ALL         NEUROVASCULAR_IMMUNE_CD40         1.6098     3.7817       2.5086              2.6000        2.5224      0.01212         0.3091       2.5086
+                                  GOBP_REGULATION_OF_CELLULAR_SENESCENCE_ALL              APOPTOSIS_SENESCENCE         1.2787    -1.1978      -2.3518             -2.3124       -2.3540      0.01868         0.3176       2.3518
+     WP_GLP1_FROM_INTESTINE_AND_PANCREAS_AND_ROLE_IN_GLUCOSE_HOMEOSTASIS_ALL             OTHER_AGEING_PATHWAYS        -0.0367     1.7616       1.9946              1.9369        2.0050      0.04609         0.5008       1.9946
+                                                             HLA_COMPLEX_ALL             OTHER_AGEING_PATHWAYS        -1.7136     0.1426       1.9270              1.9266        1.9366      0.05398         0.5008       1.9270
+                                WANG_ADIPOGENIC_GENES_REPRESSED_BY_SIRT1_ALL EPIGENETIC_CHROMATIN_PROTEOSTASIS         0.2154     1.8936       1.8888              1.7056        1.8995      0.05891         0.5008       1.8888
+                                REACTOME_CYTOKINE_SIGNALING_IN_IMMUNE_SYSTEM         NEUROVASCULAR_IMMUNE_CD40         1.1239    -0.7448      -1.7314             -1.7618       -1.7319      0.08339         0.6075       1.7314
+GOBP_INSULIN_SECRETION_INVOLVED_IN_CELLULAR_RESPONSE_TO_GLUCOSE_STIMULUS_ALL             OTHER_AGEING_PATHWAYS        -0.4408     1.0036       1.5956              1.5365        1.6048      0.11060         0.6717       1.5956
+                                                       REACTOME_TELOMERE_ALL         TELOMERE_GENOME_STABILITY        -1.6985    -3.1966      -1.5610             -1.6163       -1.5630      0.11850         0.6717       1.5610
+                                                   KEGG_DOPAMINERGIC_SYNAPSE            SYNAPTIC_LTP_GLUTAMATE         1.8468     0.1421      -1.5057             -1.4902       -1.5048      0.13210         0.6740       1.5057
+                                                GOBP_CELLULAR_SENESCENCE_ALL              APOPTOSIS_SENESCENCE         0.1895    -1.0668      -1.1656             -1.1164       -1.1647      0.24380         0.9904       1.1656
+                                            HALLMARK_TNFA_SIGNALING_VIA_NFKB         NEUROVASCULAR_IMMUNE_CD40         0.6368    -0.4485      -0.9536             -1.0679       -0.9519      0.34030         0.9904       0.9536
+                                                      HALLMARK_APOPTOSIS_ALL              APOPTOSIS_SENESCENCE         0.7627     1.4814       0.9325              0.8994        0.7618      0.35110         0.9904       0.9325
+                                    WP_NAD_METABOLISM_SIRTUINS_AND_AGING_ALL                    MITO_REDOX_NAD         1.4234     1.9663       0.8000              0.8516        0.8081      0.42370         0.9904       0.8000
+                                                      GOBP_GLUTAMATERGIC_ALL            SYNAPTIC_LTP_GLUTAMATE        -0.1429     0.4485       0.7311              0.4316        0.7378      0.46470         0.9904       0.7311
+
+[SECTION 11] TRACK F (SUPP) — EMPIRICAL MULTI-TIER AMPK / mTOR / TELOMERE TARGET GENE AUDIT (10 GENES)
+----------------------------------------------------------------------------------------------------------------------------
+  Gene SvB_Tier  SvB_Max_PPH4 Bryois_CellType  Bryois_P  SCZ_Brain_Beta  SCZ_Brain_P  MDD_Brain_LFC  MDD_Brain_P  Blood_FEP_P                       Source_Tiers
+PRKAA1 UNMAPPED           NaN        UNMAPPED       NaN         -0.0385      0.63080        -1.2154      0.07316      0.96680 106AvE_SCZ+082AvC_MDD+106AvA_Blood
+PRKAA2 UNMAPPED           NaN        UNMAPPED       NaN          0.0235      0.65720        -0.1359      0.07566      0.01424 106AvE_SCZ+082AvC_MDD+106AvA_Blood
+ STK11 UNMAPPED           NaN        UNMAPPED       NaN          0.0933      0.10510         0.9945      0.04312      0.40520 106AvE_SCZ+082AvC_MDD+106AvA_Blood
+  MTOR UNMAPPED           NaN        UNMAPPED       NaN         -0.0922      0.02624        -1.7292      0.01063      0.84580 106AvE_SCZ+082AvC_MDD+106AvA_Blood
+ RPTOR UNMAPPED           NaN        UNMAPPED       NaN          0.0769      0.08368         0.3224      0.03029      0.22940 106AvE_SCZ+082AvC_MDD+106AvA_Blood
+RICTOR UNMAPPED           NaN        UNMAPPED       NaN          0.1226      0.02295         0.1119      0.16580      0.52230 106AvE_SCZ+082AvC_MDD+106AvA_Blood
+  TSC1 UNMAPPED           NaN        UNMAPPED       NaN         -0.0255      0.59320         0.1395      0.05711      0.93750 106AvE_SCZ+082AvC_MDD+106AvA_Blood
+  TSC2 UNMAPPED           NaN        UNMAPPED       NaN          0.0165      0.64470         0.3526      0.03831      0.98760 106AvE_SCZ+082AvC_MDD+106AvA_Blood
+  TERT UNMAPPED           NaN        UNMAPPED       NaN         -0.0254      0.40900        -0.0359      0.79760      0.95990 106AvE_SCZ+082AvC_MDD+106AvA_Blood
+  TERC UNMAPPED           NaN        UNMAPPED       NaN         -0.0537      0.46800         0.1421      0.16490      0.77390 106AvE_SCZ+082AvC_MDD+106AvA_Blood
+
+[SECTION 12] DEVIATIONS, PENDING EXTERNAL ASSETS & EPISTEMIC LOCKS
+----------------------------------------------------------------------------------------------------------------------------
+  None.
+
+[SECTION 13] OUTPUT FILES & SHA-256 REPRODUCIBILITY MANIFEST
+----------------------------------------------------------------------------------------------------------------------------
+  50cc89405faa0572d873188dfef9c812945500a2cd2eee4f82eabdafd8f31633  086SvDp3_v3_TrackA_LBD_LOO.csv
+  04e670f2221915da534a9da18db5d7a89b9fb5a23338d47c502b66c6c5d8049f  086SvDp3_v3_TrackA_LBD_contrast.csv
+  4f268f3e045c6dd45996dc8283f8a8298a4788c08582b28b7dbe938eb1230c84  086SvDp3_v3_TrackA_LBD_loci.csv
+  4ac8ab9d00c864ab902f6a32b09642b956817586238dd8b71eaec0425ca99b35  086SvDp3_v3_TrackA_LBD_subaxes.csv
+  b2dceca6bbad76ea5b91a264fed66686db6a3aa33f1110869d4d88ca3a74025e  086SvDp3_v3_TrackB_MR_targets.csv
+  3bfa9b18e099e6adbe070f0d9a0acee950a0cefcbc68dc937b2ef07371370738  086SvDp3_v3_TrackB_cluster_stratified.csv
+  85484ecbb9a15d189cf6168805efe687a269c7147628afd4df5d56d24c68a83c  086SvDp3_v3_TrackB_inversions.csv
+  de63735314be6f008b2f619f6a32bf58ae9331ddecefdd77977ea668e4852dd7  086SvDp3_v3_TrackC_19anchors.csv
+  86cbe3f90d52bca749ff10d0de874eb934905af12627ab684df0de663252b752  086SvDp3_v3_TrackD_MDD_EO_LO_benchmarks.csv
+  3e5d35dc8bf9863a5d0fc80b5c08a382df74aad31b2d87e4ee7919f53cdb869a  086SvDp3_v3_TrackD_MDD_EO_LO_pathways.csv
+  62c98a73302ddf441d6f3592bebc2bd7d488600757b66feb03abf2100a2d9e04  086SvDp3_v3_TrackD_MDD_EO_LO_subaxes.csv
+  4da575bf25b07f7291561357c280f9e2cf4c620a9a03f27a634b07b054863a56  086SvDp3_v3_TrackD_MDD_LO_TRD_subaxes.csv
+  282771ec3190c22b6c18d03de65ae871163025e80716a65e6a8f145804e2e310  086SvDp3_v3_TrackE_OCD_Hoarding_LOO.csv
+  2f5e349646508d3d015eb7b78eb7f49546cbc3f02119160cdd7e1206bb783ce3  086SvDp3_v3_TrackE_OCD_Hoarding_senescence.csv
+  fe1b2a8c6ee871ed1878d386c54bd1c071159523d7309c759a83f920525852d7  086SvDp3_v3_TrackE_OCD_Hoarding_subaxes.csv
+  4cf086797753cbdac1e18cd06d2cc06cf565f34bc478ce2c1b5cfa23c39799b1  086SvDp3_v3_TrackF_AMPK_mTOR_genes.csv
+  32c6752f013c551eb9a6d14117f9dbc43be7dbd9e7a08f46db18dd0e3220012d  086SvDp3_v3_TrackF_TRS_PanSCZ_residual_pathways.csv
+  f2343c52860379beeb291036befc151deb6b1825385c0054fcb9b2689b9de810  086SvDp3_v3_dual_ledger.json
+  b0e8f079a53505ac380441976a5f3e722d3597c0f356bfebf1851a4bbc5f4923  086SvDp3_v3_six_track_gates.csv
+  e6f40da153baccbb55ec6b0e3cfcdee3d169a8a3d5fad831ba080d525f8768c7  Fig1_086SvDp3_v3_TrackA_Psychosis_LBD_vs_ALZ.pdf
+  495497f232bafa47d627be34b13e698f41c4762edfd6101a6fdcd39d5a8d6c7a  Fig1_086SvDp3_v3_TrackA_Psychosis_LBD_vs_ALZ.png
+  5d193a00422084fd1a3cd0a079d4977943be4b006190c101a3103a390d630ff3  Fig2_086SvDp3_v3_TrackD_MDD_EO_LO_subtraction.pdf
+  8b8083620782bc97c69d71021f90d1e7a9fbaffc6389503049f2a78834f3a550  Fig2_086SvDp3_v3_TrackD_MDD_EO_LO_subtraction.png
+  4f9432297d39e1bff66fbfd7afbd6ab812ef8e4f60086ee599244f63df848506  Fig3_086SvDp3_v3_TrackE_OCD_Hoarding_senescence.pdf
+  a4daf8d5e4c126d07b21084c41373921ac1fa6575a702a59360aa3ab3f6a6baa  Fig3_086SvDp3_v3_TrackE_OCD_Hoarding_senescence.png
+  f77cd7b03756496836831d36c51e6526f7167a420e635df4a4501ec0954f2252  Fig4_086SvDp3_v3_TrackF_TRS_orthogonal_residual.pdf
+  c43815c2d494708423e1b15532419e44d36ea35468b9f3eb40b6f2bbfa4a25f4  Fig4_086SvDp3_v3_TrackF_TRS_orthogonal_residual.png
+  151e8812b430be0bd34d15c3acf74c9327e84715c4d2090fd7e2e0758b3cdfd4  Fig5_086SvDp3_v3_TrackC_19anchors_SCZ_vs_MDD.pdf
+  d090edfad920eed7e3fb197d842094b29c2fa01e90626807925b4b44211b0ac4  Fig5_086SvDp3_v3_TrackC_19anchors_SCZ_vs_MDD.png
+  01a38320c3f0071fcadcd5240de21e578fe4e976e32820d699dd5a9f377743c1  Fig6_086SvDp3_v3_TrackB_Clusters_and_TrackD_TRD.pdf
+  cb4eee4e3fccbb3aef56532099d9b13147af48feaf3416ef05a2c09166424d80  Fig6_086SvDp3_v3_TrackB_Clusters_and_TrackD_TRD.png
+============================================================================================================================
